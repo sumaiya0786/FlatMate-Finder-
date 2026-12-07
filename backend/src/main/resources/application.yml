@@ -1,0 +1,97 @@
+
+spring:
+  application:
+    name: flatmate-finder
+  config:
+    import: optional:file:../.env[.properties]
+
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/flatmate?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            scope:
+              - openid
+              - profile
+              - email
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    access-token-ttl-minutes: 15
+    refresh-token-ttl-days: 7
+
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
+
+  oauth2:
+    redirect-url: ${OAUTH2_REDIRECT_URL:http://localhost:5173/oauth/callback}
+
+  storage:
+    upload-dir: ${UPLOAD_DIR:./uploads}
+
+  match:
+    weights:
+      location: 25
+      budget: 20
+      lifestyle: 30
+      schedule: 10
+      age: 10
+      gender: 5
+    importance:
+      must-have: 3.0
+      important: 2.0
+      nice-to-have: 1.0
+      implicit: 0.5
+    exclude-on-deal-breaker: true
+    deal-breaker-penalty: 0.3
+    default-radius-km: 10
+
+  ai:
+    api-key: ${GEMINI_API_KEY:}
+    model: ${AI_MODEL:gemini-2.5-flash}
+    base-url: https://generativelanguage.googleapis.com/v1beta/models
+    timeout-seconds: 15
+    max-tokens: 512
+    explanation-cache-minutes: 360
+    rate-limit:
+      requests: 20
+      window-seconds: 60
+
+logging:
+  level:
+    com.flatmate: INFO
+
