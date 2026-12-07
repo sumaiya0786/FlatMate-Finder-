@@ -1,120 +1,485 @@
-# FlatMate Finder
+FlatMate Finder
 
-Find a flat or a flatmate you will get along with. People create a profile, say what they want in a flatmate and how much each thing matters, and get a ranked list with a match percentage and a per-category breakdown.
+Find a flat or a flatmate you will get along with.
 
-- **Backend:** Java 17, Spring Boot 3.4, Spring Security (JWT), Spring Data JPA, Flyway, MySQL 8
-- **Frontend:** React 18, Vite, Tailwind CSS, React Router, Axios
-- **AI (optional):** Claude, called only from the backend, with built-in fallbacks when no key is set
+FlatMate Finder is a full-stack roommate-matching platform where users create profiles, define their flatmate preferences, and discover compatible people through a weighted matching algorithm. Each recommendation includes an overall match percentage and a category-wise compatibility breakdown.
 
-## Prerequisites
+Live Deployment
 
-- JDK 17 or newer and Maven 3.9+
-- Node.js 18+ and npm
-- MySQL 8 running locally (the database `flatmate` is created automatically)
+Frontend: https://flatmate-frontend-zkbb.onrender.com/
 
-## Setup
+Backend: https://flatmate-finder-5iti.onrender.com
 
-1. Copy the environment file and fill it in:
+The application is deployed on Render. The production database uses TiDB Cloud Starter, a MySQL-compatible database.
 
-   ```bash
-   cp .env.example .env
-   ```
+Note: Render Free services may spin down after inactivity. The first request after inactivity can take some time to respond.
 
-   | Variable | Required | Purpose |
-   |---|---|---|
-   | `DB_URL` | no | JDBC URL, defaults to `jdbc:mysql://localhost:3306/flatmate?...` |
-   | `DB_USERNAME`, `DB_PASSWORD` | yes | MySQL credentials |
-   | `JWT_SECRET` | yes | Signing key, at least 32 characters. Generate one with `openssl rand -base64 48` |
-   | `CORS_ORIGINS` | no | Allowed frontend origins, comma separated. Default `http://localhost:5173` |
-   | `UPLOAD_DIR` | no | Where profile photos are stored. Default `./uploads` |
-   | `ANTHROPIC_API_KEY` | no | Enables AI features. Without it the app uses fallbacks |
-   | `AI_MODEL` | no | Model id used for AI features |
+Tech Stack
 
-2. Run the backend. It reads `../.env`, so start it from the `backend` folder:
+Backend
 
-   ```bash
-   cd backend
-   mvn spring-boot:run
-   ```
+Java 17
 
-   Flyway creates the schema and loads the test users on first start. The API is at `http://localhost:8080` and the Swagger UI at `http://localhost:8080/swagger-ui.html`.
+Spring Boot 3.4
 
-3. Run the frontend in another terminal:
+Spring Security
 
-   ```bash
-   cd frontend
-   npm install
-   npm run dev
-   ```
+JWT Authentication
 
-   Open `http://localhost:5173`. The dev server proxies `/api` and `/uploads` to the backend. To point at a backend elsewhere, set `VITE_PROXY_TARGET` for development, or `VITE_API_URL` when building.
+Spring Data JPA
 
-## Test accounts
+Flyway Database Migrations
 
-Seeded by `V2__seed_users.sql`. Every account uses the password `Password@123`.
+MySQL-compatible database (TiDB Cloud in production)
 
-| Email | Role | Notes |
-|---|---|---|
-| `admin@flatmate.test` | Admin | Admin panel at `/admin` |
-| `aarav@flatmate.test` | User | Indore, Vijay Nagar |
-| `priya@flatmate.test`, `ananya@flatmate.test` | User | Vegetarian early birds, a strong match |
-| `rohan@flatmate.test`, `karan@flatmate.test` | User | Night owls who smoke |
-| `sneha@flatmate.test`, `vikram@flatmate.test` | User | Indore |
-| `neha@flatmate.test` | User | Bhopal |
+Frontend
 
-Change or delete these before any real deployment.
+React 18
 
-## Tests
+Vite
 
-```bash
+Tailwind CSS
+
+React Router
+
+Axios
+
+AI Integration
+
+Claude API (optional)
+
+Backend-managed AI requests
+
+Keyword-based search fallback
+
+Built-in fallback responses when AI is unavailable
+
+Deployment & Tools
+
+Render (Frontend and Backend)
+
+TiDB Cloud Starter (Production Database)
+
+Git and GitHub
+
+Maven
+
+npm
+
+Features
+
+User registration and authentication with JWT.
+
+User profiles with flatmate preferences and lifestyle details.
+
+Weighted roommate matching with an overall compatibility percentage.
+
+Category-wise match breakdown.
+
+Location and budget-based matching.
+
+Lifestyle, schedule, age and gender compatibility.
+
+Must-have requirements and deal-breaker handling.
+
+Interest requests and shortlisting.
+
+Chat between users with accepted interests.
+
+AI-powered natural-language search.
+
+AI-generated profile bios.
+
+Match explanations and conversation starters.
+
+Admin dashboard for user management, reports and moderation.
+
+Getting Started Locally
+
+Prerequisites
+
+JDK 17 or newer
+
+Maven 3.9+
+
+Node.js 18+ and npm
+
+MySQL 8 running locally
+
+1. Clone the Repository
+
+git clone https://github.com/sumaiya0786/FlatMate-Finder-.git
+cd FlatMate-Finder-
+
+2. Configure Environment Variables
+
+Copy the example environment file:
+
+copy .env.example .env
+
+Configure the required values in .env:
+
+Variable
+
+Required
+
+Purpose
+
+DB_URL
+
+No
+
+JDBC database connection URL
+
+DB_USERNAME
+
+Yes
+
+Database username
+
+DB_PASSWORD
+
+Yes
+
+Database password
+
+JWT_SECRET
+
+Yes
+
+JWT signing key (at least 32 characters)
+
+CORS_ORIGINS
+
+No
+
+Allowed frontend origins
+
+UPLOAD_DIR
+
+No
+
+Directory for profile photo uploads
+
+ANTHROPIC_API_KEY
+
+No
+
+Enables Claude AI features
+
+AI_MODEL
+
+No
+
+AI model identifier
+
+The default local database URL uses:
+
+jdbc:mysql://localhost:3306/flatmate
+
+Create the local database if it does not exist:
+
+CREATE DATABASE flatmate;
+
+Flyway automatically manages database migrations when the backend starts.
+
+3. Run the Backend
+
+Open a terminal in the project root:
+
+cd backend
+mvn spring-boot:run
+
+Backend API:
+
+http://localhost:8080
+
+Swagger UI:
+
+http://localhost:8080/swagger-ui.html
+
+4. Run the Frontend
+
+Open another terminal:
+
+cd frontend
+npm install
+npm run dev
+
+Open:
+
+http://localhost:5173
+
+For local development, Vite proxies API requests to the backend. Configure VITE_PROXY_TARGET if the backend runs at a different address.
+
+For production builds, configure VITE_API_URL with the backend base URL.
+
+Production Deployment
+
+Frontend
+
+Platform: Render Static Site
+
+Build command: npm install && npm run build
+
+Publish directory: dist
+
+Root directory: frontend
+
+Production environment variable:
+
+VITE_API_URL=https://flatmate-finder-5iti.onrender.com
+
+Backend
+
+Platform: Render Web Service
+
+Runtime: Docker
+
+Dockerfile: ./Dockerfile
+
+Branch: main
+
+Port: 8080
+
+The backend connects to the hosted TiDB Cloud database using environment variables. Production credentials and secrets must be configured in the Render dashboard, not committed to GitHub.
+
+Configure CORS_ORIGINS with the deployed frontend origin:
+
+https://flatmate-frontend-zkbb.onrender.com
+
+Test Accounts
+
+The following accounts are seeded by the Flyway migration V2__seed_users.sql.
+
+All seeded accounts use the password:
+
+Password@123
+
+Email
+
+Role
+
+Profile
+
+admin@flatmate.test
+
+Admin
+
+Admin dashboard
+
+aarav@flatmate.test
+
+User
+
+Indore, Vijay Nagar
+
+priya@flatmate.test
+
+User
+
+Vegetarian, early bird
+
+ananya@flatmate.test
+
+User
+
+Vegetarian, early bird
+
+rohan@flatmate.test
+
+User
+
+Night owl, smoker
+
+karan@flatmate.test
+
+User
+
+Night owl, smoker
+
+sneha@flatmate.test
+
+User
+
+Indore
+
+vikram@flatmate.test
+
+User
+
+Indore
+
+neha@flatmate.test
+
+User
+
+Bhopal
+
+Security: These are development/demo credentials. Change or remove seeded accounts before using the application with real users. Never use these credentials in production.
+
+How Matching Works
+
+The matching engine is implemented in MatchService.
+
+Each candidate is evaluated from the current user's perspective across six categories:
+
+Location
+
+Budget
+
+Lifestyle
+
+Schedule
+
+Age
+
+Gender
+
+Each category receives a score from 0 to 100. The overall match percentage is calculated using a weighted average.
+
+Matching Logic
+
+Location: Uses the Haversine distance formula and the user's preferred search radius.
+
+Budget: Evaluates the overlap between the two users' budget ranges, with partial credit for near matches.
+
+Lifestyle: Compares individual lifestyle preferences and habits.
+
+Schedule: Evaluates compatibility between daily routines.
+
+Age and Gender: Evaluates compatibility based on configured preferences.
+
+Importance: Must-have, important and nice-to-have preferences receive different weights.
+
+Deal-breakers: Failed mandatory requirements can exclude a candidate from search results.
+
+Matching weights, importance multipliers, default radius and deal-breaker behavior are configurable in:
+
+backend/src/main/resources/application.yml
+
+AI Features
+
+AI functionality is handled through the backend AiService and an AiClient interface.
+
+Claude is the provided AI implementation. AI is optional; the application includes fallback behavior when an API key is unavailable or an AI request fails.
+
+Feature
+
+API Endpoint
+
+Match explanation
+
+GET /api/ai/explain/{userId}
+
+Natural-language search
+
+POST /api/ai/search
+
+Profile bio generator
+
+POST /api/ai/bio
+
+Conversation starters
+
+GET /api/ai/icebreakers/{userId}
+
+Additional behavior:
+
+AI requests time out after 15 seconds.
+
+Built-in fallback responses are used when AI is unavailable.
+
+Natural-language search uses a keyword-based parser as a fallback.
+
+Local moderation checks are applied to bios and chat messages.
+
+AI requests are rate-limited to 20 requests per user per minute.
+
+Match explanations are cached for six hours.
+
+Authentication & Security
+
+Spring Security handles application security.
+
+JWT access tokens expire after 15 minutes.
+
+Refresh tokens expire after 7 days.
+
+Refresh tokens rotate when renewed.
+
+Reuse of an old refresh token invalidates the user's sessions.
+
+Passwords are stored using password hashing.
+
+AI requests are routed through the backend.
+
+Chat Architecture
+
+Chat uses REST APIs with polling every four seconds instead of WebSockets.
+
+This keeps the messaging implementation simple and avoids requiring additional infrastructure. WebSocket support can be introduced later if real-time messaging requirements increase.
+
+Testing
+
+Run backend tests:
+
 cd backend
 mvn test
-```
 
-`MatchServiceTest` covers the scoring engine (distance, budget overlap, deal-breakers in both directions, importance, configurable weights). `KeywordSearchParserTest` covers the fallback that reads a sentence such as "quiet working girl near Vijay Nagar under 8000, vegetarian".
+The test suite includes:
 
-## How matching works
+MatchServiceTest: Matching scores, distance, budget overlap, deal-breakers, importance and configurable weights.
 
-`MatchService` scores a candidate from your point of view in six categories, each 0-100: location, budget, lifestyle, schedule, age and gender. The overall percentage is their weighted average.
+KeywordSearchParserTest: Natural-language keyword parsing and fallback search behavior.
 
-- **Weights** live in `backend/src/main/resources/application.yml` under `app.match`, along with the importance multipliers, the default radius and the deal-breaker behaviour.
-- **Location** uses the Haversine distance against your radius: full marks at the same spot, half at the radius, zero at twice the radius.
-- **Budget** is the overlap of the two ranges, with a little credit for near misses.
-- **Lifestyle and schedule** average individual traits. A trait you set as a requirement is weighted by its importance (must have, important, nice to have). A trait you did not set is compared with your own habits at a low weight.
-- **Deal-breakers:** a failed must-have, yours or theirs, removes the profile from results. Set `exclude-on-deal-breaker: false` to penalise the score instead.
+Project Structure
 
-## AI features
+FlatMate-Finder/
+│
+├── backend/
+│   ├── src/main/java/com/flatmate/
+│   │   ├── auth/        # Registration, login and JWT
+│   │   ├── profile/     # Profiles and preferences
+│   │   ├── match/       # Matching and ranking engine
+│   │   ├── interest/    # Interests, shortlist and reports
+│   │   ├── chat/        # Messaging
+│   │   ├── ai/          # AI integration and fallbacks
+│   │   ├── admin/       # Admin functionality
+│   │   └── common/      # Shared configuration and utilities
+│   │
+│   └── src/main/resources/
+│       └── db/migration/ # Flyway migrations
+│
+├── frontend/
+│   └── src/
+│       ├── api/
+│       ├── components/
+│       ├── context/
+│       └── pages/
+│
+├── Dockerfile
+├── .env.example
+└── README.md
 
-All AI calls go through `AiService`, which talks to a provider through the small `AiClient` interface. `ClaudeAiClient` is the provided implementation; implement the interface to use another provider.
+Future Improvements
 
-| Feature | Endpoint |
-|---|---|
-| Match explanation | `GET /api/ai/explain/{userId}` |
-| Natural-language search | `POST /api/ai/search` |
-| Bio generator | `POST /api/ai/bio` |
-| Conversation starters | `GET /api/ai/icebreakers/{userId}` |
-| Moderation of bios and chat | automatic on save and on send |
+Persistent cloud storage for profile photos.
 
-AI calls time out after 15 seconds and fall back to built-in text, a keyword search parser, and a local abuse filter. Each user is limited to 20 AI requests per minute, and explanations are cached for six hours. Both limits are in `application.yml`.
+More advanced real-time chat.
 
-## Project layout
+Improved AI-based roommate recommendations.
 
-```
-backend/src/main/java/com/flatmate/
-  auth/       registration, login, JWT access and refresh tokens
-  profile/    profile, lifestyle preferences, requirements, photo upload
-  match/      scoring engine, search and ranking
-  interest/   interests, shortlist, blocking, reports
-  chat/       messages between accepted interests (REST with polling)
-  ai/         AI service, provider client, rate limiter
-  admin/      stats, reports, user blocking
-  common/     response format, exception handling, security and web config
-backend/src/main/resources/db/migration/   Flyway migrations
-frontend/src/{api,components,context,pages}
-```
+Additional profile verification and safety features.
 
-## Notes
+Expanded automated integration and frontend tests.
 
-- Chat uses REST with a four second poll rather than WebSockets. It needs no extra infrastructure and can be swapped later.
-- Access tokens last 15 minutes and refresh tokens 7 days. Refresh tokens rotate, and reuse of an old one signs the user out everywhere.
-- Photos are stored on local disk. Use object storage if you run more than one backend instance.
+Author
+
+Sumaiya Shabab
+
+GitHub: https://github.com/sumaiya0786
+
+Project: FlatMate Finder
+
+Live Website: https://flatmate-frontend-zkbb.onrender.com/
