@@ -43,10 +43,14 @@ spring:
           google:
             client-id: ${GOOGLE_CLIENT_ID}
             client-secret: ${GOOGLE_CLIENT_SECRET}
+            redirect-uri: ${GOOGLE_REDIRECT_URI:https://flatmate-finder-5iti.onrender.com/login/oauth2/code/google}
             scope:
               - openid
               - profile
               - email
+
+server:
+  forward-headers-strategy: framework
 
 app:
   jwt:
@@ -94,4 +98,3 @@ app:
 logging:
   level:
     com.flatmate: INFO
-
