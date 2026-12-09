@@ -109,7 +109,7 @@ export default function ProfileDetails() {
       profile.get(userId),
       isSelf
         ? Promise.resolve(null)
-        : matches.with(userId).catch((e) => ({
+        : matches.get(userId).catch((e) => ({
             failure: errorMessage(e),
           })),
     ])
@@ -695,3 +695,4 @@ export default function ProfileDetails() {
     </main>
   );
 }
+
