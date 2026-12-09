@@ -115,7 +115,7 @@ export default function ProfileSetup() {
 
   useEffect(() => {
     profile
-      .mine()
+      .me()
       .then((data) => {
         setMine(data);
         setBasics(basicsFrom(data.profile));
@@ -470,3 +470,4 @@ export default function ProfileSetup() {
     </main>
   );
 }
+

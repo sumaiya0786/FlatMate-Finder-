@@ -20,7 +20,7 @@ export default function Dashboard() {
     setError('');
 
     try {
-      const mine = await profile.mine();
+      const mine = await profile.me();
       setComplete(mine.complete);
 
       if (mine.complete) {
@@ -244,3 +244,4 @@ export default function Dashboard() {
     </main>
   );
 }
+
