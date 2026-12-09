@@ -5,7 +5,6 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useRef,
   useState,
 } from 'react';
 import { auth } from '../api/endpoints.js';
@@ -15,7 +14,6 @@ const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => session.get()?.user ?? null);
-  const oauthStarted = useRef(false);
 
   useEffect(() => {
     const onSignedOut = () => setUser(null);
@@ -38,33 +36,6 @@ export function AuthProvider({ children }) {
     (credentials) => auth.register(credentials).then(establish),
     [establish]
   );
-
-  useEffect(() => {
-    if (window.location.pathname !== '/oauth/callback') return;
-    if (oauthStarted.current) return;
-
-    oauthStarted.current = true;
-
-    const params = new URLSearchParams(window.location.search);
-    const ticket = params.get('ticket');
-    const error = params.get('error');
-
-    if (error || !ticket) {
-      window.location.replace('/login?google_error=1');
-      return;
-    }
-
-    auth.googleExchange(ticket)
-      .then((data) => {
-        const loggedInUser = establish(data);
-        window.location.replace(
-          loggedInUser.role === 'ADMIN' ? '/admin' : '/dashboard'
-        );
-      })
-      .catch(() => {
-        window.location.replace('/login?google_error=1');
-      });
-  }, [establish]);
 
   const logout = useCallback(async () => {
     try {

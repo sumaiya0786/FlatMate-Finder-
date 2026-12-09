@@ -35,13 +35,6 @@ export const auth = {
       })
     ),
 
-  googleExchange: (ticket) =>
-    unwrap(
-      api.post('/auth/oauth/exchange', null, {
-        params: { ticket },
-      })
-    ),
-
   changePassword: (body) =>
     unwrap(api.post('/auth/change-password', body)),
 

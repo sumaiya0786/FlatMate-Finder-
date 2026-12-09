@@ -74,46 +74,6 @@ public class AuthService {
         return issueTokens(user);
     }
 
-    /**
-     * Logs in a user using an email already verified by Google.
-     * Creates a new account when the email is not registered.
-     */
-    @Transactional
-    public AuthResponse loginWithGoogle(String verifiedEmail) {
-        if (verifiedEmail == null || verifiedEmail.isBlank()) {
-            throw new BadCredentialsException("Google account email is unavailable");
-        }
-
-        String email = normalize(verifiedEmail);
-
-        User user = userRepository.findByEmail(email).orElseGet(() -> {
-            User newUser = new User();
-            newUser.setEmail(email);
-
-            // Google users do not set a local password during signup.
-            // Store a random, unusable password instead of a blank password.
-            byte[] randomBytes = new byte[32];
-            RANDOM.nextBytes(randomBytes);
-            String randomPassword = Base64.getUrlEncoder()
-                    .withoutPadding()
-                    .encodeToString(randomBytes);
-
-            newUser.setPasswordHash(passwordEncoder.encode(randomPassword));
-
-            User savedUser = userRepository.save(newUser);
-            log.info("Registered Google user id={}", savedUser.getId());
-
-            return savedUser;
-        });
-
-        ensureActive(user);
-        return issueTokens(user);
-    }
-
-    /**
-     * Rotates the refresh token. Presenting an already-revoked token is treated as theft
-     * and revokes every session of that user.
-     */
     @Transactional(noRollbackFor = BadCredentialsException.class)
     public AuthResponse refresh(RefreshRequest request) {
         RefreshToken stored = refreshTokenRepository.findByTokenHash(hash(request.refreshToken()))

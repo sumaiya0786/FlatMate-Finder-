@@ -1,11 +1,10 @@
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import ErrorMessage from '../components/ErrorMessage.jsx';
 import { Field } from '../components/Field.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { auth } from '../api/endpoints.js';
-import { oauthStartUrl } from '../api/client.js';
 import { errorMessage } from '../utils.js';
 
 function BrandLogo({ light = false }) {
@@ -30,17 +29,6 @@ function BrandLogo({ light = false }) {
   );
 }
 
-function GoogleIcon() {
-  return (
-    <svg viewBox="0 0 48 48" className="h-5 w-5">
-      <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z" transform="translate(0 4)"/>
-      <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.74 7.18l7.66 5.95c4.47-4.13 7.12-10.2 7.12-17.6Z"/>
-      <path fill="#FBBC05" d="M10.53 28.59a14.4 14.4 0 0 1 0-9.18l-7.98-6.19a23.9 23.9 0 0 0 0 21.56l7.98-6.19Z" transform="translate(0 4)"/>
-      <path fill="#34A853" d="M24 48c6.47 0 11.9-2.13 15.86-5.85l-7.66-5.95c-2.13 1.43-4.85 2.3-8.2 2.3-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z" transform="translate(0 -4)"/>
-    </svg>
-  );
-}
-
 export default function Auth({ mode }) {
   const isRegister = mode === 'register';
   const { login, register } = useAuth();
@@ -59,24 +47,6 @@ export default function Auth({ mode }) {
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showNewPassword, setShowNewPassword] = useState(false);
-
-  useEffect(() => {
-    const params = new URLSearchParams(location.search);
-
-    if (params.get('google_error') === '1') {
-      setError('Google sign-in failed. Please try again or use your email and password.');
-      navigate(location.pathname, {
-        replace: true,
-        state: location.state,
-      });
-    }
-  }, [location.search, location.pathname, location.state, navigate]);
-
-  const startGoogleLogin = () => {
-    setError('');
-    setBusy(true);
-    window.location.assign(oauthStartUrl);
-  };
 
   const submit = async (e) => {
     e.preventDefault();
@@ -490,7 +460,7 @@ export default function Auth({ mode }) {
                       id={id}
                       type="password"
                       className="input"
-                      placeholder="Re-enter new password"
+                      placeholder="Re-enter your password"
                       required
                       minLength={8}
                       maxLength={72}
@@ -510,26 +480,6 @@ export default function Auth({ mode }) {
                   {!busy && <span className="text-xl text-[#E8B5A4]">→</span>}
                 </button>
               </form>
-            )}
-
-            <div className="my-8 flex items-center gap-4">
-              <div className="h-px flex-1 bg-[#E9DDBD]" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#A69A83]">
-                OR
-              </span>
-              <div className="h-px flex-1 bg-[#E9DDBD]" />
-            </div>
-
-            {!forgotMode && (
-              <button
-                type="button"
-                onClick={startGoogleLogin}
-                disabled={busy}
-                className="flex w-full items-center justify-center gap-3 rounded-full border border-[#D8CEB2] bg-white px-6 py-4 text-sm font-bold text-[#41491F] shadow-sm transition hover:-translate-y-0.5 hover:border-[#A7AD79] hover:bg-[#FFFDF8] disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                <GoogleIcon />
-                Continue with Google
-              </button>
             )}
 
             <div className={forgotMode ? '' : 'mt-8'}>

@@ -5,7 +5,6 @@ import com.flatmate.common.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,7 +15,6 @@ public class AuthController {
 
     private final AuthService authService;
     private final PasswordResetService passwordResetService;
-    private final OAuthLoginTicketService ticketService;
 
     @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
@@ -38,15 +36,6 @@ public class AuthController {
     public ApiResponse<Void> logout(@Valid @RequestBody RefreshRequest request) {
         authService.logout(request);
         return ApiResponse.message("Logged out");
-    }
-
-    @PostMapping("/oauth/exchange")
-    public ApiResponse<AuthResponse> exchangeOAuthTicket(@RequestParam String ticket) {
-        AuthResponse authResponse = ticketService.consume(ticket);
-        if (authResponse == null) {
-            throw new BadCredentialsException("Google login ticket is invalid or expired");
-        }
-        return ApiResponse.ok("Google login successful", authResponse);
     }
 
     @PostMapping("/change-password")

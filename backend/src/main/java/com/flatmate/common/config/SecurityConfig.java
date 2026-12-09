@@ -2,7 +2,6 @@
 package com.flatmate.common.config;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.flatmate.auth.GoogleOAuthSuccessHandler;
 import com.flatmate.auth.JwtAuthFilter;
 import com.flatmate.auth.JwtService;
 import com.flatmate.auth.UserRepository;
@@ -41,8 +40,7 @@ public class SecurityConfig {
             JwtService jwtService,
             UserRepository userRepository,
             CorsConfigurationSource corsConfigurationSource,
-            ObjectMapper objectMapper,
-            GoogleOAuthSuccessHandler googleOAuthSuccessHandler
+            ObjectMapper objectMapper
     ) throws Exception {
 
         http
@@ -65,13 +63,7 @@ public class SecurityConfig {
                                 "/api/auth/logout",
                                 "/api/auth/forgot-password",
                                 "/api/auth/verify-reset-otp",
-                                "/api/auth/reset-password",
-                                "/api/auth/oauth/exchange"
-                        ).permitAll()
-
-                        .requestMatchers(
-                                "/oauth2/**",
-                                "/login/oauth2/**"
+                                "/api/auth/reset-password"
                         ).permitAll()
 
                         .requestMatchers(
@@ -86,9 +78,6 @@ public class SecurityConfig {
 
                         .anyRequest().authenticated()
                 )
-
-                .oauth2Login(oauth ->
-                        oauth.successHandler(googleOAuthSuccessHandler))
 
                 .exceptionHandling(ex -> ex
                         .authenticationEntryPoint((request, response, e) ->

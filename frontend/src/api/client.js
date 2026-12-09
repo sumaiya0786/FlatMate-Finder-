@@ -4,7 +4,7 @@ import axios from 'axios';
 const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 const STORAGE_KEY = 'flatmate.session';
 
-export const oauthStartUrl = `${API_URL}/oauth2/authorization/google`;
+
 
 export const session = {
   get() {
