@@ -1,11 +1,11 @@
 
-name: Backend CI
+name: Backend CI-CD
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [main]
   pull_request:
-    branches: [ "main" ]
+    branches: [main]
 
 jobs:
   build:
@@ -23,6 +23,12 @@ jobs:
           cache: maven
           cache-dependency-path: backend/pom.xml
 
-      - name: Build with Maven
+      - name: Build and Verify
         working-directory: backend
         run: mvn -B clean verify
+
+      - name: Deploy to Render
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: curl -fsS -X POST "$RENDER_DEPLOY_HOOK"
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
